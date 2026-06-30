@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Happy Birthday Alina</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#0b1020,#224870,#f5d0e6);color:#fff;overflow:hidden}
+.page{display:none;height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}
+.page.active{display:flex}
+button{padding:12px 22px;border:none;border-radius:25px;margin:10px;font-size:18px}
+#fx span{position:fixed;top:-20px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.4);padding:28px;border-radius:24px;max-width:700px}
+</style></head><body>
+<div id='fx'></div>
+<div class='page active'><div class='card'><h1>🎉 Happy Birthday Alina 🎂</h1><p>18 July – A little surprise made especially for you.</p><button onclick='n()'>Start Journey ❤️</button></div></div>
+<div class='page'><div class='card'><h2>💌 A Special Message</h2><p>May your life always be filled with happiness, smiles and beautiful memories.</p><button onclick='n()'>Open Dua 🤲</button></div></div>
+<div class='page'><div class='card'><h2>🤲 A Dua</h2><p>May Allah bless you with good health, endless happiness, success, peace, and keep your smile forever. Ameen. 🤍</p><button onclick='n()'>Next ✨</button></div></div>
+<div class='page'><div class='card'><h2>🌸 You Are Amazing</h2><p>🌷 Keep smiling<br>⭐ Keep shining<br>💖 Stay kind<br>🌙 Always be happy</p><button onclick='n()'>Open Gift 🎁</button></div></div>
+<div class='page'><div class='card'><h1>🎁</h1><button onclick='gift()'>Open Gift</button><div id='msg'></div></div></div>
+<script>
+let pages=[...document.querySelectorAll('.page')],i=0;
+function n(){pages[i].classList.remove('active');i++;pages[i].classList.add('active')}
+for(let k=0;k<80;k++){let s=document.createElement('span');s.textContent=['❤️','✨','🎈','🎊'][k%4];s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*20)+'px';s.style.animationDuration=(4+Math.random()*5)+'s';document.getElementById('fx').appendChild(s);}
+function gift(){
+document.getElementById('msg').innerHTML="<h2>🎆 Surprise!</h2><p>The best gift today is your smile. Happy Birthday, Alina! ❤️</p><h3>Made with ❤️ especially for Alina</h3>";
+for(let j=0;j<200;j++){let c=document.createElement('div');c.textContent='🎊';c.style.position='fixed';c.style.left=Math.random()*100+'vw';c.style.top='-10px';c.style.transition='4s';document.body.appendChild(c);setTimeout(()=>{c.style.transform='translateY(110vh) rotate(720deg)'},20);}
+}
+</script></body></html>
